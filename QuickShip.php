@@ -28,9 +28,12 @@ class Pembeli extends User {
 
     public function setNomorHp($nomorHp)
     {
-        if(strlen($nomorHp) == 10){
+        $panjang = strlen($nomorHp);
+        if ($panjang >= 10 && $panjang <= 13) {
             $this->nomorHp = $nomorHp;
-        } 
+        } else {
+            $this->nomorHp = "Nomor Tidak Valid (Harus 10-13 digit)";
+        }
     }
 
     public function getNomorHp()
@@ -113,76 +116,135 @@ if (isset($_POST['cek_pengiriman'])) {
 
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #FFF0F5;
-            margin: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .container {
+            width: 100%;
             max-width: 600px;
-            background: #c2deff;
-            padding: 20px;
-            border: 1px solid #ccc;
+            background: #ffffff;
+            padding: 30px;
             margin: 0 auto;
-            border-radius: 8px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
         }
 
-        h2{
+        h2 {
             text-align: center;
-            color: navy;
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
         }
 
         .form-group {
-            margin-bottom: 15px;
-            color: #0f5fd7;
+            margin-bottom: 20px;
+            color: #1e40af;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .form-group input {
             width: 100%;
-            padding: 8px;
+            padding: 12px;
             box-sizing: border-box;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+            outline: none;
         }
 
         button {
             width: 100%;
-            padding: 10px;
+            padding: 14px;
             border: none;
-            background: #0a2f5a;
+            background: #1e3a8a;
             color: white;
             font-weight: bold;
+            font-size: 1rem;
+            border-radius: 8px;
             cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
         }
 
         button:hover {
-            background: #0f5fd7;
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
         }
 
         .hasil-section {
-            margin-top: 25px;
-            border-top: 2px dashed navy;
-            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 2px dashed #bfdbfe;
+            padding-top: 25px;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
         }
 
         .info-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span:first-child {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .info-row span:last-child {
+            color: #0f172a;
+            font-weight: 600;
         }
 
         .status-list {
-            margin-top: 10px;
+            margin-top: 15px;
             padding-left: 20px;
+            color: #64748b;
+        }
+
+        .status-list li {
+            margin-bottom: 8px;
         }
 
         .active-status {
             color: navy;
             font-weight: bold;
+            list-style-type: cubic-bezier(0.1, 1, 0.1, 1);
         }
     </style>
 
@@ -193,25 +255,30 @@ if (isset($_POST['cek_pengiriman'])) {
 
         <div class="form-group">
             <label>Nama Pembeli</label>
-            <input type="text" name="nama_pembeli" required><br><br>
-        </div>
-        <div class="form-group">
-            <label>Alamat</label>
-            <input type="text" name="alamat" required><br><br>
-        <div class="form-group">
-            <label>Nomor Resi</label>
-            <input type="text" name="nomor_resi" required><br><br>
-        </div>
-        <div class="form-group">
-            <label>Berat Paket (Kg)</label>
-            <input type="number" name="berat_paket" required><br><br><br>
-        </div>
-        <div class="form-group">
-            <label>Nomor HP</label>
-            <input type="number" name="nomor_hp" required><br><br><br>
+            <input type="text" name="nama_pembeli" placeholder="Masukkan nama" required>
         </div>
         
-        <button type="submit" name="cek_pengiriman">Cek Pengiriman ˎˊ˗</button><br><br>
+        <div class="form-group">
+            <label>Alamat</label>
+            <input type="text" name="alamat" placeholder="Masukkan alamat tujuan" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nomor Resi</label>
+            <input type="text" name="nomor_resi" placeholder="Masukkan 10 digit resi" required>
+        </div>
+
+        <div class="form-group">
+            <label>Berat Paket (Kg)</label>
+            <input type="number" name="berat_paket" placeholder="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nomor HP</label>
+            <input type="number" name="nomor_hp" placeholder="Contoh: 081234567890" required>
+        </div>
+        
+        <button type="submit" name="cek_pengiriman">Cek Pengiriman ˎˊ˗</button>
     </form>
 
     <?php if ($tampilkanRiwayat): ?>
@@ -220,44 +287,46 @@ if (isset($_POST['cek_pengiriman'])) {
 
             <h2>✦•┈๑⋅⋯ Riwayat Pengiriman Paket ⋯⋅๑┈•✦</h2>
 
-            <div class="info-row">
-                <span>Nama Pembeli</span>
-                <span><?= $pembeli->nama; ?></span>
-            </div>
+            <div class="info-card">
+                <div class="info-row">
+                    <span>Nama Pembeli</span>
+                    <span><?= htmlspecialchars($pembeli->nama); ?></span>
+                </div>
 
-            <div class="info-row">
-                <span>Alamat</span>
-                <span><?= $pembeli->getAlamat(); ?></span>
-            </div>
+                <div class="info-row">
+                    <span>Alamat</span>
+                    <span><?= htmlspecialchars($pembeli->getAlamat()); ?></span>
+                </div>
 
-            <div class="info-row">
-                <span>Nomor Resi</span>
-                <span><?= $paket->getNoResi(); ?></span>
-            </div>
+                <div class="info-row">
+                    <span>Nomor Resi</span>
+                    <span><?= htmlspecialchars($paket->getNoResi()); ?></span>
+                </div>
 
-            <div class="info-row">
-                <span>Validasi Resi</span>
-                <span><?= $statusValidasi; ?></span>
-            </div>
+                <div class="info-row">
+                    <span>Validasi Resi</span>
+                    <span><?= htmlspecialchars($statusValidasi); ?></span>
+                </div>
 
-            <div class="info-row">
-                <span>Berat Paket</span>
-                <span><?= $paket->berat; ?> Kg</span>
-            </div>
+                <div class="info-row">
+                    <span>Berat Paket</span>
+                    <span><?= htmlspecialchars($paket->berat); ?> Kg</span>
+                </div>
 
-            <div class="info-row">
-                <span>Nomor HP</span>
-                <span><?= $pembeli->getNomorHp(); ?></span>
-            </div>
+                <div class="info-row">
+                    <span>Nomor HP</span>
+                    <span><?= htmlspecialchars($pembeli->getNomorHp()); ?></span>
+                </div>
 
-            <div class="info-row">
-                <span>Kurir</span>
-                <span><?= $kurir->antarPaket(); ?></span>
-            </div>
+                <div class="info-row">
+                    <span>Kurir</span>
+                    <span><?= htmlspecialchars($kurir->antarPaket()); ?></span>
+                </div>
 
-            <div class="info-row">
-                <span>Gudang</span>
-                <span><?= $gudang->lokasi; ?></span>
+                <div class="info-row">
+                    <span>Gudang</span>
+                    <span><?= htmlspecialchars($gudang->lokasi); ?></span>
+                </div>
             </div>
             
             <h2>✦•┈๑⋅⋯ Status Paket ⋯⋅๑┈•✦</h2>
@@ -265,7 +334,7 @@ if (isset($_POST['cek_pengiriman'])) {
             <ul class="status-list">
                 <li>Paket sedang dilacak</li>
                 <li>Kurir sedang mengantar paket</li>
-                <li class="active-status"><?= $paket->status; ?></li>
+                <li class="active-status">✓ <?= htmlspecialchars($paket->status); ?></li>
                 <li>Paket telah diterima</li>
             </ul>
         </div>
